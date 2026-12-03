@@ -6,6 +6,7 @@ A graduate team project on selective high-resolution segmentation for the [Sever
 
 ## Start here
 
+- [TensorRT benchmark](benchmark/) for the dispatch code, GPU smoke check, and archived timings.
 - [PyTorch notebook](main.ipynb) for data loading, model training, inference, and evaluation.
 - [Saved whole-image comparison](results/whole_image_comparison.csv) for metrics by threshold.
 - [Routing coverage](results/coverage.csv) and [comparison with exhaustive tiling](results/comparison.csv) for the original crop selection experiment.
@@ -36,7 +37,7 @@ The selective pipeline refined 27.3% of the image area and covered 98.1% of the 
 
 The team’s final course report evaluated a later policy that runs at most one **640-column** refinement window. On 384 validation strips, warm batch-one TensorRT FP16 requests on an RTX 4070 reached **1.507 ms p95** and **73.16% Dice**, compared with **1.930 ms p95** and **72.76% Dice** for the full-resolution baseline. Timing starts with a decoded strip in pinned host memory and ends with a synchronized mask in host memory, including transfers, routing, and reconstruction.
 
-The public notebook and CSVs cover the original PyTorch experiment. Reproducing the follow-up requires the later model weights, TensorRT engines, and benchmark harness.
+The benchmark directory includes the full ten-policy comparison, per-request records, and Nsight API counts. The synthetic smoke check runs without the dataset. Replaying the trained-model benchmark requires the archived engine plans and input cache.
 
 ## Run the public notebook
 
